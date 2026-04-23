@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Zest Hair · 门店工作台</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--neo:#39FF14;--neo2:#00FF7F;--neo-d:#00C010;--neo-light:rgba(57,255,20,.1);--bg:#f5f7f4;--card:#ffffff;--card2:#fafcfa;--border:#e0e8e0;--text:#1a2e1a;--text2:#3a5a3a;--muted:#7a9a7a;--gold:#f59e0b;--blue:#38bdf8;--red:#ef4444;--winter:#a78bfa;--spring:#f97316;--summer:#f472b6;--autumn:#eab308;}
+body{font-family:'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.phone{max-width:430px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative}
+.status{height:44px;background:var(--card);display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--border)}
+.header{background:var(--card);padding:16px 16px 20px;border-bottom:1px solid var(--border)}
+.hi{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.ha{width:48px;height:48px;border-radius:50%;border:2px solid var(--neo);padding:2px;background:var(--card)}
+.hn{font-size:18px;font-weight:700;color:var(--text)}
+.hl{font-size:11px;color:var(--text2);background:var(--card2);padding:3px 10px;border-radius:20px;border:1px solid var(--border)}
+.hl.ss{background:var(--neo-light);border-color:var(--neo);color:var(--neo-d)}
+.city-tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:500}
+.city-tag.sh{background:rgba(239,68,68,.1);color:var(--red)}
+.city-tag.cd{background:rgba(249,115,22,.1);color:var(--spring)}
+.city-tag.km{background:rgba(34,197,94,.1);color:#22c55e}
+.color-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;background:rgba(167,139,250,.1);border-radius:12px;font-size:10px;color:var(--winter);border:1px solid var(--winter)}
+.color-badge.done{background:var(--neo-light);border-color:var(--neo);color:var(--neo-d)}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:16px}
+.qk{text-align:center;padding:12px 4px;background:var(--card);border-radius:12px;border:1px solid var(--border);cursor:pointer}
+.qk:active{transform:scale(.96);background:var(--neo-light)}
+.qk-ic{font-size:24px;margin-bottom:4px}
+.qk-t{font-size:11px;color:var(--text2)}
+.tit{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.tit-l{font-size:15px;font-weight:700;color:var(--text)}
+.tit-r{font-size:12px;color:var(--muted)}
+.cust-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px}
+.cust-card.sel{border-color:var(--neo);box-shadow:0 0 16px rgba(57,255,20,.15)}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.ch-l{display:flex;align-items:center;gap:10px}
+.chp{position:relative}
+.chp img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.chp .lv{position:absolute;bottom:-2px;right:-4px;font-size:9px;background:var(--neo);color:#000;border-radius:4px;padding:1px 3px;font-weight:700}
+.cn{font-size:14px;font-weight:600;color:var(--text)}
+.ct{font-size:11px;color:var(--muted)}
+.cmg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.cmt{display:inline-block;padding:3px 8px;background:var(--card2);border-radius:6px;font-size:10px;color:var(--text2);border:1px solid var(--border)}
+.cmt.vip{background:var(--neo-light);color:var(--neo-d);border:1px solid rgba(57,255,20,.3)}
+.cmt.color{background:rgba(167,139,250,.1);color:var(--winter);border:1px solid rgba(167,139,250,.3)}
+.cs{font-size:12px;color:var(--muted);margin-bottom:10px;padding:8px;background:var(--card2);border-radius:8px;border:1px solid var(--border)}
+.cs strong{color:var(--neo-d)}
+.cbt{display:flex;gap:8px}
+.cbt button{flex:1;padding:8px;border-radius:8px;font-size:13px;font-weight:500;border:none;cursor:pointer}
+.btn-start{background:var(--neo);color:#000}
+.btn-rec{background:var(--card2);color:var(--text);border:1px solid var(--border)}
+.btn-color{background:rgba(167,139,250,.1);color:var(--winter);border:1px solid var(--winter)}
+.st{display:inline-block;padding:2px 8px;border-radius:6px;font-size:10px;font-weight:500}
+.st-y{background:rgba(245,158,11,.1);color:var(--gold)}
+.st-g{background:rgba(0,192,16,.1);color:#22c55e}
+.st-w{background:var(--card2);color:var(--text);border:1px solid var(--border)}
+.st-color{background:rgba(167,139,250,.15);color:var(--winter)}
+.steps{margin:10px 0}
+.step{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:12px;color:var(--muted)}
+.step.done{color:var(--neo-d)}
+.step span{width:20px;height:20px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0}
+.step.done span{background:var(--neo);color:#000}
+.step.color span{background:var(--winter);color:#fff}
+.step.color{color:var(--winter)}
+.my-client{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.mci{position:relative}
+.mci img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.mci .badge{position:absolute;top:-2px;right:-2px;width:16px;height:16px;border-radius:50%;background:var(--neo);color:#000;font-size:9px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.mcf{flex:1;min-width:0}
+.mcn{font-size:13px;font-weight:600;color:var(--text)}
+.mcv{font-size:11px;color:var(--muted)}
+.cal{background:var(--card);border-radius:12px;padding:12px 0;margin-bottom:16px;overflow-x:auto}
+.cal::-webkit-scrollbar{display:none}
+.cal-row{display:flex;padding:0 12px;gap:6px}
+.cal-d{width:44px;text-align:center;padding:6px 4px;border-radius:8px;cursor:pointer;font-size:11px;flex-shrink:0}
+.cal-d.active{background:var(--neo);color:#000}
+.cal-d .cal-w{color:var(--muted);font-size:10px}
+.cal-d .cal-n{font-size:16px;font-weight:600;color:var(--text)}
+.cal-d.active .cal-w{color:#000}
+.alert{background:rgba(239,68,68,.05);border:1px solid rgba(239,68,68,.2);border-radius:10px;padding:12px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.alert-t{font-size:13px;color:var(--text)}
+.alert-d{font-size:11px;color:var(--red)}
+.alert-color{background:rgba(167,139,250,.05);border:1px solid rgba(167,139,250,.2)}
+.alert-color .alert-t{color:var(--winter)}
+.alert-color .alert-d{color:var(--winter)}
+.ftag{padding:5px 14px;border-radius:14px;font-size:12px;white-space:nowrap;cursor:pointer;border:1px solid var(--border);color:var(--muted);flex-shrink:0}
+.ftag.active{border-color:var(--neo);color:var(--neo-d);background:var(--neo-light)}
+.mat-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:8px}
+.tabbar{display:flex;background:var(--card);border-top:1px solid var(--border);position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:430px;z-index:100;padding:6px 0;padding-bottom:calc(6px + env(safe-area-inset-bottom));box-shadow:0 -2px 10px rgba(0,0,0,.05)}
+.tbi{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;cursor:pointer;font-size:10px;color:var(--muted);border:none;background:none}
+.tbi.active{color:var(--neo-d)}
+.tbi .ic{font-size:22px}
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1000;display:none;align-items:flex-end;justify-content:center;backdrop-filter:blur(4px)}
+.mo.show{display:flex}
+.mod{background:var(--card);border:1px solid var(--neo);border-radius:16px 16px 0 0;width:100%;max-width:430px;max-height:85vh;overflow-y:auto}
+.mh{padding:16px 16px 12px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;font-weight:600;color:var(--text)}
+.mb{padding:16px}
+.mf{padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:8px}
+.x{background:none;border:none;font-size:22px;cursor:pointer;color:var(--muted)}
+.fg{margin-bottom:14px}
+.fl{font-size:12px;color:var(--muted);margin-bottom:4px;display:block}
+.fi,.fs2,.ft{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;font-size:14px;outline:none;background:var(--card);color:var(--text)}
+.fi:focus,.fs2:focus,.ft:focus{border-color:var(--neo)}
+.ft{resize:vertical;min-height:80px}
+.btn{padding:10px 16px;border-radius:10px;border:none;cursor:pointer;font-size:14px;font-weight:600;width:100%}
+.btn-n{background:var(--neo);color:#000}
+.btn-o{border:1px solid var(--border);background:var(--card);color:var(--text)}
+#toast{position:fixed;top:60px;left:50%;transform:translateX(-50%) translateY(-20px);background:var(--text);color:var(--neo);padding:10px 20px;border-radius:20px;font-size:13px;opacity:0;transition:all .3s;z-index:3000;white-space:nowrap;border:1px solid var(--neo)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.pg{display:none;padding:16px;padding-bottom:80px}
+.pg.active{display:block}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="status"><span class="status-time" id="clock">09:00</span><span style="display:flex;align-items:center;gap:4px"><span style="color:#39FF14">●</span> 已连接</span></div>
+  <div class="header">
+    <div class="hi">
+      <img src="https://i.pravatar.cc/72?img=11" class="ha">
+      <div>
+        <div class="hn">阿杰</div>
+        <div style="display:flex;gap:6px;margin-top:4px">
+          <span class="hl ss">SS级首席</span>
+          <span class="hl">静安寺店</span>
+          <span class="city-tag sh">上海</span>
+        </div>
+      </div>
+      <div style="margin-left:auto;text-align:right">
+        <div style="font-size:11px;color:var(--muted)">今日收入</div>
+        <div style="font-size:16px;color:var(--neo-d);font-weight:700">¥3,680</div>
+      </div>
+    </div>
+    <div class="hstat"><span>今日服务 6单</span><span>·</span><span>空闲中</span><span>·</span><span class="city-tag sh">上海</span></div>
+  </div>
+
+  <div class="pg active" id="page-queue">
+    <div class="alert"><span style="font-size:20px">🔔</span><div><div class="alert-t">下午3点有预约 · 李小姐 · 巴黎画染</div><div class="alert-d">请提前准备染发材料</div></div></div>
+    <div class="alert alert-color"><span style="font-size:20px">🎨</span><div><div class="alert-t">下午5点有色彩测试预约 · 王小姐</div><div class="alert-d">成都太古里店 · 韩国色彩诊断 · 约30分钟</div></div></div>
+    <div class="tit"><span class="tit-l">📋 今日顾客队列</span><span class="tit-r">3人 · 含1位色彩测试</span></div>
+
+    <div class="cust-card sel" id="cust1">
+      <div class="ch">
+        <div class="ch-l"><div class="chp"><img src="https://i.pravatar.cc/72?img=25"><span class="lv">SS</span></div>
+          <div><div class="cn">李小姐</div><div class="ct">💎 钻卡 · 第8次到店 · <span class="color-badge done">🌸 冬型人</span></div></div>
+        </div>
+        <span class="st st-g">🟢 服务中</span>
+      </div>
+      <div class="cmg"><span class="cmt vip">#漂染</span><span class="cmt vip">#长发</span><span class="cmt color">#冬型人</span></div>
+      <div class="cs"><strong>本次：</strong>巴黎画染 + 精剪 + 护理 · 冬型人专属冷色调方案<div style="margin-top:4px;font-size:11px"><span style="color:var(--winter)">🎨 冬型人建议冷色调（深棕黑茶/莓果色）</span></div></div>
+      <div class="steps">
+        <div class="step done"><span>✓</span> 洗发</div>
+        <div class="step done"><span>✓</span> 染发</div>
+        <div class="step color active"><span style="background:var(--winter)">3</span> 固色中 · 冬型人专属固色剂</div>
+        <div class="step"><span>4</span> 冲洗</div>
+        <div class="step"><span>5</span> 修剪造型</div>
+      </div>
+      <div class="cbt"><button class="btn-rec" onclick="openModal('rec')">📝 记录</button><button class="btn-start" onclick="openModal('photo')">📸 拍摄效果</button></div>
+    </div>
+
+    <div class="cust-card" id="cust2">
+      <div class="ch">
+        <div class="ch-l"><div class="chp"><img src="https://i.pravatar.cc/72?img=44"></div>
+          <div><div class="cn">陈小姐</div><div class="ct">🥈 银卡 · 第12次到店 · <span class="color-badge">🎨 未诊断</span></div></div>
+        </div>
+        <span class="st st-w">⚪ 已完成</span>
+      </div>
+      <div class="cmg"><span class="cmt">#接发</span><span class="cmt">#护理</span></div>
+      <div class="cs"><strong>已完成：</strong>接发 50cm + 护理 · ¥3,280 · 效果已上传</div>
+      <div style="margin-top:8px"><span class="color-badge" style="cursor:pointer" onclick="showToast('已推荐色彩测试 ✓')">💡 建议下次预约色彩测试（成都太古里店）</span></div>
+      <div class="cbt"><button class="btn-rec">📋 详情</button><button class="btn-color">🎨 推荐诊断</button></div>
+    </div>
+
+    <div class="tit" style="margin-top:20px"><span class="tit-l">🎨 韩国色彩测试 · 今日预约</span><span class="tit-r city-tag cd">成都太古里</span></div>
+    <div class="cust-card" style="border-color:var(--winter)">
+      <div class="ch">
+        <div class="ch-l"><div class="chp"><img src="https://i.pravatar.cc/72?img=33"></div>
+          <div><div class="cn">张小姐 <span class="color-badge" style="position:static;margin-left:6px">🔜 待诊断</span></div><div class="ct">新客 · 预约 16:00 · 预计30分钟</div></div>
+        </div>
+        <span class="st st-color">🎨 待开始</span>
+      </div>
+      <div class="cmg"><span class="cmt color">#新客</span><span class="cmt color">#首次色彩诊断</span></div>
+      <div class="cs"><strong>服务：</strong>韩国四季色彩诊断（完整版）<div style="margin-top:4px;font-size:11px">📍 成都太古里店 · Min色彩师 · ¥298 · 包含四季色彩报告</div></div>
+      <div class="steps">
+        <div class="step color"><span>1</span> 皮肤底色分析（冷/暖/中性）</div>
+        <div class="step color"><span>2</span> 发色与瞳孔对比</div>
+        <div class="step color"><span>3</span> 穿衣色彩测试</div>
+        <div class="step"><span>4</span> 出具四季色彩报告</div>
+        <div class="step"><span>5</span> 推荐专属发色配方</div>
+      </div>
+      <div class="cbt"><button class="btn-color" onclick="openModal('color-diagnosis')">🎨 开始诊断</button></div>
+    </div>
+  </div>
+
+  <div class="pg" id="page-clients">
+    <div class="tit" style="margin-bottom:16px"><span class="tit-l">👥 我的顾客</span><span class="tit-r" style="color:var(--neo-d)">32位会员</span></div>
+    <div class="cal"><div style="font-size:12px;color:var(--muted);padding:0 12px 8px">2026年4月</div><div class="cal-row">
+      <div class="cal-d active"><div class="cal-w">今天</div><div class="cal-n">23</div></div>
+      <div class="cal-d"><div class="cal-w">周六</div><div class="cal-n">24</div></div>
+      <div class="cal-d"><div class="cal-w">周日</div><div class="cal-n">25</div></div>
+    </div></div>
+    <div style="display:flex;gap:6px;margin-bottom:14px;overflow-x:auto">
+      <div class="ftag active">全部 (32)</div>
+      <div class="ftag" style="border-color:var(--winter);color:var(--winter)">🌸 冬型人 (12)</div>
+      <div class="ftag" style="border-color:var(--spring);color:var(--spring)">🌺 春型人 (8)</div>
+      <div class="ftag" style="border-color:var(--summer);color:var(--summer)">🌸 夏型人 (6)</div>
+      <div class="ftag" style="border-color:var(--autumn);color:var(--autumn)">🍂 秋型人 (6)</div>
+    </div>
+
+    <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:10px">🎯 高价值顾客</div>
+    <div class="cust-card">
+      <div class="my-client"><div class="mci"><img src="https://i.pravatar.cc/72?img=25"><span class="badge">8</span></div>
+        <div class="mcf"><div class="mcn">李小姐 <span class="color-badge done" style="position:static;margin-left:4px;font-size:9px">🌸 冬型人</span></div><div class="mcv">💎 钻卡 · 累计消费 ¥28,680</div></div>
+        <div style="font-size:11px;color:var(--muted)">最近 <span style="color:var(--neo-d)">今天</span></div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;padding-left:50px;margin-top:4px"><span class="cmt vip">#漂染</span><span class="cmt vip">#巴黎画染</span><span class="cmt color">#冬型人</span></div>
+    </div>
+    <div class="cust-card">
+      <div class="my-client"><div class="mci"><img src="https://i.pravatar.cc/72?img=44"><span class="badge">12</span></div>
+        <div class="mcf"><div class="mcn">陈小姐 <span class="color-badge" style="position:static;margin-left:4px;font-size:9px">🎨 未诊断</span></div><div class="mcv">💎 钻卡 · 累计消费 ¥15,800</div></div>
+        <div style="font-size:11px;color:var(--muted)">最近 <span style="color:var(--neo-d)">5天前</span></div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;padding-left:50px;margin-top:4px"><span class="cmt vip">#接发</span><span class="cmt vip">#护理</span><span class="cmt color">#待诊断</span></div>
+    </div>
+    <div style="font-size:13px;font-weight:600;color:var(--text);margin:16px 0 10px">📋 全部顾客</div>
+    <div class="cust-card">
+      <div class="my-client" style="border:none;padding:0"><div class="mci"><img src="https://i.pravatar.cc/72?img=30"></div>
+        <div class="mcf"><div class="mcn">张女士 <span class="color-badge done" style="position:static;margin-left:4px;font-size:9px">🌺 春型人</span></div><div class="mcv">🥈 银卡 · 累计消费 ¥2,180</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pg" id="page-train">
+    <div class="tit" style="margin-bottom:16px"><span class="tit-l">🎓 培训学习</span><span class="tit-r">进度 68%</span></div>
+    <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:10px">🔥 色彩认证课程</div>
+    <div style="background:var(--card);border:1px solid var(--winter);border-radius:12px;padding:14px;margin-bottom:10px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+        <div style="width:44px;height:44px;border-radius:10px;background:rgba(167,139,250,.15);display:flex;align-items:center;justify-content:center;font-size:22px">🎨</div>
+        <div style="flex:1"><div style="font-size:14px;font-weight:600;color:var(--text)">韩国四季色彩诊断认证</div><div style="font-size:11px;color:var(--muted)">成都太古里店专用 · 必修 · 约2小时</div></div>
+      </div>
+      <div style="height:4px;background:var(--border);border-radius:2px;overflow:hidden;margin-bottom:6px"><div style="height:100%;width:40%;background:var(--winter);border-radius:2px"></div></div>
+      <div style="font-size:11px;color:var(--winter)">进度 40% · 完成可获得 <strong>韩国色彩诊断师</strong> 认证</div>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--neo);border-radius:12px;padding:14px;margin-bottom:10px">
+      <div style="display:flex;align-items:center;gap:10px"><div style="width:44px;height:44px;border-radius:10px;background:var(--neo-light);display:flex;align-items:center;justify-content:center;font-size:22px">✂️</div>
+        <div style="flex:1"><div style="font-size:14px;font-weight:600;color:var(--text)">男士精剪标准流程</div><div style="font-size:11px;color:var(--muted)">必修课 · 30分钟 · 全员</div></div>
+        <span style="color:var(--neo-d);font-size:11px">✓ 已掌握</span>
+      </div>
+    </div>
+    <div style="font-size:13px;font-weight:600;color:var(--text);margin:16px 0 10px">🏅 已获认证</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div style="background:var(--card);border:1px solid var(--winter);border-radius:12px;padding:16px;text-align:center"><div style="font-size:32px;margin-bottom:8px">🎖️</div><div style="font-size:13px;font-weight:600;color:var(--text)">韩国色彩调配师</div><div style="font-size:11px;color:var(--muted);margin:4px 0">已通过 · 有效期至2027年</div><span class="color-badge done">✓ 已认证</span></div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center"><div style="font-size:32px;margin-bottom:8px">🏅</div><div style="font-size:13px;font-weight:600;color:var(--text)">烫发技术认证</div><div style="font-size:11px;color:var(--muted);margin:4px 0">学习中 · 60%</div><span style="display:inline-block;padding:2px 8px;background:rgba(245,158,11,.1);color:var(--gold);border-radius:6px;font-size:10px">⏳ 进行中</span></div>
+    </div>
+  </div>
+
+  <div class="pg" id="page-stock">
+    <div class="tit" style="margin-bottom:16px"><span class="tit-l">📦 门店物料</span><span class="tit-r" style="color:var(--neo-d)">预警 2件</span></div>
+    <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:10px">⚠️ 需要补货</div>
+    <div class="mat-card" style="background:rgba(167,139,250,.05)"><div style="font-size:13px;color:var(--text)">🧪 色彩诊断工具套装（成都店专用）</div><div style="font-size:11px;color:var(--muted)">库存充足 · 3套</div></div>
+    <div class="mat-card"><div class="mat-l">欧莱雅染发剂 100ml</div><div style="font-size:11px;color:var(--muted)">库存 <span style="color:var(--red)">24</span> / 安全 50</div></div>
+    <div class="mat-card"><div class="mat-l">一次性围布（包）</div><div style="font-size:11px;color:var(--muted)">库存 <span style="color:var(--red)">3</span> / 安全 15</div></div>
+    <div style="font-size:13px;font-weight:600;color:var(--text);margin:16px 0 10px">✓ 库存正常</div>
+    <div class="mat-card"><div style="font-size:13px;color:var(--text)">资生堂护发素 250ml</div><div style="font-size:11px;color:var(--muted)">库存 86 / 安全 50 ✓</div></div>
+    <div class="mat-card"><div style="font-size:13px;color:var(--text)">护发精油 100ml</div><div style="font-size:11px;color:var(--muted)">库存 120 / 安全 40 ✓</div></div>
+  </div>
+
+  <div class="tabbar">
+    <button class="tbi active" onclick="switchTab('queue',this)"><span class="ic">📋</span><span>今日队列</span></button>
+    <button class="tbi" onclick="switchTab('clients',this)"><span class="ic">👥</span><span>我的顾客</span></button>
+    <button class="tbi" onclick="switchTab('train',this)"><span class="ic">🎓</span><span>培训</span></button>
+    <button class="tbi" onclick="switchTab('stock',this)"><span class="ic">📦</span><span>物料</span></button>
+  </div>
+</div>
+
+<div class="mo" id="modalOverlay" onclick="if(event.target===this)closeModal()"><div class="mod" id="modalContent"></div></div>
+<div id="toast"></div>
+
+<script>
+function switchTab(tab,btn){document.querySelectorAll('.pg').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+tab).classList.add('active');document.querySelectorAll('.tbi').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+const MODALS={
+  rec:{title:'📝 服务记录',body:'<div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:12px">李小姐 · 巴黎画染（冬型人冷色调）</div><div class="fg"><label class="fl">当前步骤</label><select class="fs2"><option>✓ 洗发完成</option><option>→ 染发中</option><option>→ 固色中（冬型人专用固色剂）</option><option>→ 冲洗中</option></select></div><div class="fg"><label class="fl">使用物料</label><div style="display:flex;gap:6px;flex-wrap:wrap"><span style="display:inline-block;padding:4px 10px;background:var(--card2);border:1px solid var(--border);border-radius:6px;font-size:12px;cursor:pointer">欧莱雅染发剂 ×1</span><span style="display:inline-block;padding:4px 10px;background:rgba(167,139,250,.1);border:1px solid var(--winter);border-radius:6px;font-size:12px;cursor:pointer;color:var(--winter)">冬型人固色剂 ×1</span></div></div><div class="fg"><label class="fl">备注</label><textarea class="ft" placeholder="进度说明、顾客反应..."></textarea></div>',btns:'<button class="btn btn-o" onclick="closeModal()">取消</button><button class="btn btn-n" onclick="showToast(\'记录已保存 ✓\');closeModal()">保存</button>'},
+  'color-diagnosis':{title:'🎨 韩国色彩诊断',body:'<div style="text-align:center;padding:10px 0"><div style="font-size:48px;margin-bottom:12px">🎨</div><div style="font-size:16px;font-weight:600;color:var(--text);margin-bottom:8px">张小姐 · 四季色彩诊断</div><div style="font-size:12px;color:var(--muted)">成都太古里店 · Min色彩师 · 预计30分钟</div></div><div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:10px">Step 1：皮肤底色分析</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px"><div style="padding:12px;background:var(--card2);border-radius:10px;text-align:center;border:1px solid var(--border);cursor:pointer"><div style="font-size:24px;margin-bottom:4px">❄️</div><div style="font-size:12px;font-weight:600;color:var(--text)">冷调</div><div style="font-size:10px;color:var(--muted)">蓝/粉底调</div></div><div style="padding:12px;background:var(--card2);border-radius:10px;text-align:center;border:1px solid var(--border);cursor:pointer"><div style="font-size:24px;margin-bottom:4px">☀️</div><div style="font-size:12px;font-weight:600;color:var(--text)">暖调</div><div style="font-size:10px;color:var(--muted)">黄/金底调</div></div></div><div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:10px">Step 2：发色与瞳孔对比</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px"><div style="padding:8px;background:var(--card2);border-radius:8px;text-align:center;border:1px solid var(--border);cursor:pointer"><div style="font-size:20px">⬛</div><div style="font-size:10px;color:var(--muted)">深黑</div></div><div style="padding:8px;background:var(--card2);border-radius:8px;text-align:center;border:1px solid var(--border);cursor:pointer"><div style="font-size:20px;color:#8B4513">🟤</div><div style="font-size:10px;color:var(--muted)">深棕</div></div><div style="padding:8px;background:var(--card2);border-radius:8px;text-align:center;border:1px solid var(--border);cursor:pointer"><div style="font-size:20px;color:#D2691E">🟠</div><div style="font-size:10px;color:var(--muted)">浅棕</div></div><div style="padding:8px;background:var(--card2);border-radius:8px;text-align:center;border:1px solid var(--border);cursor:pointer"><div style="font-size:20px">🟡</div><div style="font-size:10px;color:var(--muted)">金色</div></div></div>',btns:'<button class="btn btn-o" onclick="closeModal()">取消</button><button class="btn-color" style="flex:1" onclick="showToast(\'初步结果：可能是冬型人或夏型人 ✓\');closeModal()">保存诊断</button>'},
+  photo:{title:'📸 效果拍摄',body:'<div style="text-align:center;padding:10px 0"><div style="width:180px;height:220px;background:linear-gradient(135deg,#faf5ff,#f3e8ff);border-radius:12px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;color:var(--winter);font-size:64px;border:1px solid var(--winter)">👩</div><div style="display:flex;gap:8px;justify-content:center"><div style="width:60px;height:60px;border:2px solid var(--neo);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--neo-d)">📷</div><div style="width:60px;height:60px;border:1px dashed var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--muted)">📷</div><div style="width:60px;height:60px;border:1px dashed var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--muted)">📷</div></div></div><div style="background:rgba(167,139,250,.08);border:1px solid var(--winter);border-radius:8px;padding:10px;margin-bottom:12px;font-size:12px"><span style="color:var(--winter)">💡 冬型人效果拍摄建议</span>：使用自然冷色调光线，背景建议白色或浅灰</div>',btns:'<button class="btn btn-o" onclick="closeModal()">取消</button><button class="btn btn-n" onclick="showToast(\'效果已上传 ✓\');closeModal()">上传作品</button>'},
+};
+function openModal(type){const cfg=MODALS[type]||{title:'提示',body:'<div style="text-align:center;padding:30px;color:var(--muted)">功能开发中...</div>',btns:''};const m=document.getElementById('modalContent');m.innerHTML='<div class="mh">'+cfg.title+'<button class="x" onclick="closeModal()">×</button></div><div class="mb">'+cfg.body+'</div>'+(cfg.btns?'<div class="mf">'+cfg.btns+'</div>':'');document.getElementById('modalOverlay').classList.add('show');}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('show')}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000)}
+function updateClock(){const now=new Date();document.getElementById('clock').textContent=now.toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});}
+updateClock();setInterval(updateClock,60000);
+</script>
+</body>
+</html>
